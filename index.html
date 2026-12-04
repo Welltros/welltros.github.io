@@ -1,0 +1,852 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wellington Moreira da Silva Portfólio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfólio de Wellington Moreira da Silva: profissional de TI com mais de 15 anos de experiência, fundador da WM Printty e criador de sistemas e sites com IA.">
+<meta property="og:title" content="Wellington Moreira da Silva | Portfólio">
+<meta property="og:description" content="Sistemas criados com IA, sites, experiência em TI desde 2006 e formação em Ciência da Computação.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: ficha de ordem de serviço aplicada a uma pessoa. Tese e tela do sistema no topo, sobre e habilidades, projetos em ordem de peso, a empresa, experiência, formação, GitHub e contato. */
+:root{
+  --bg:#F5F7FA; --surface:#FFFFFF; --ink:#0D1B2A; --muted:#4A5A6D; --line:#D8E0E9;
+  --accent:#0B7FA3; --accent-ink:#FFFFFF; --soft:#E5F2F7;
+  --c:#00AEEF; --m:#EC008C; --y:#FFD500;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --maxw:1120px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#08111C; --surface:#0F1B2A; --ink:#E8EEF5; --muted:#9DB0C3; --line:#1D2E42;
+    --accent:#4CC9EE; --accent-ink:#04202B; --soft:#0E2A38; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08111C; --surface:#0F1B2A; --ink:#E8EEF5; --muted:#9DB0C3; --line:#1D2E42;
+  --accent:#4CC9EE; --accent-ink:#04202B; --soft:#0E2A38; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font:400 16px/1.6 var(--body); overflow-x:clip;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:var(--maxw); margin-inline:auto}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:4px}
+h1,h2,h3{font-family:var(--display); line-height:1.12; text-wrap:balance; margin:0}
+h2{font-size:clamp(1.6rem,3.2vw,2.2rem); font-weight:700; letter-spacing:-.01em}
+h3{font-size:1.15rem; font-weight:700}
+p{margin:0}
+.mono{font-family:var(--mono)}
+.label{font:500 .75rem/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* topo */
+.top{display:flex; justify-content:space-between; align-items:center; gap:16px; padding-block:20px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:12px; font:700 1rem var(--display)}
+.inks{display:flex; gap:4px}
+.inks i{width:10px; height:10px; border-radius:50%; display:block}
+.inks i:nth-child(1){background:var(--c)} .inks i:nth-child(2){background:var(--m)}
+.inks i:nth-child(3){background:var(--y)} .inks i:nth-child(4){background:var(--ink)}
+.nav{display:flex; gap:18px; flex-wrap:wrap; font-size:.9rem}
+.nav a{color:var(--muted); text-decoration:none}
+.nav a:hover{color:var(--accent)}
+
+/* hero */
+.hero{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:clamp(24px,4vw,56px); align-items:center; padding-block:clamp(28px,6vw,72px)}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.8rem); font-weight:700; letter-spacing:-.02em}
+.role{margin-top:14px; font:500 1.02rem var(--mono); color:var(--accent)}
+.hero .lead{margin-top:18px; font-size:1.08rem; color:var(--muted); max-width:52ch}
+.os{display:inline-flex; gap:10px; align-items:center; margin-bottom:20px; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:var(--surface)}
+.actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px}
+.btn{display:inline-block; padding:12px 18px; border-radius:8px; font-weight:600; text-decoration:none; border:1px solid var(--accent); cursor:pointer; font-family:var(--body); font-size:1rem}
+.btn.primary{background:var(--accent); color:var(--accent-ink)}
+.btn.ghost{background:transparent; color:var(--accent)}
+.frame{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--surface); box-shadow:0 18px 40px -22px rgba(8,17,28,.45)}
+.frame .bar{display:flex; gap:6px; padding:10px 12px; border-bottom:1px solid var(--line)}
+.frame .bar i{width:9px; height:9px; border-radius:50%; background:var(--line); display:block}
+.frame img{display:block; width:100%; height:auto}
+.shot{cursor:zoom-in}
+.facts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-block:1px solid var(--line)}
+.facts div{padding:20px 18px; border-left:1px solid var(--line); display:grid; gap:2px}
+.facts div:first-child{border-left:0; padding-left:0}
+.facts b{font:700 clamp(1.5rem,2.8vw,2rem) var(--display)}
+.facts span{font-size:.85rem; color:var(--muted)}
+
+/* seções */
+section{padding-block:clamp(40px,6vw,76px); border-top:1px solid var(--line)}
+.facts + section{border-top:0}
+.head{display:grid; gap:10px; margin-bottom:30px; max-width:62ch}
+.head p{color:var(--muted)}
+.two{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(24px,5vw,64px); align-items:start}
+.two p + p{margin-top:14px}
+.two .txt{color:var(--muted)}
+.two .txt b{color:var(--ink); font-weight:600}
+
+/* habilidades */
+.skills{display:grid; gap:0; margin:0}
+.skills div{padding-block:12px; border-top:1px solid var(--line); display:grid; gap:2px}
+.skills div:first-child{border-top:0; padding-top:0}
+.skills dt{font:500 .76rem var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}
+.skills dd{margin:0}
+
+/* projetos */
+.proj{display:grid; gap:clamp(44px,7vw,84px)}
+.p-head{display:grid; gap:8px; margin-bottom:22px; max-width:70ch}
+.tag{display:inline-block; justify-self:start; padding:4px 10px; border:1px solid var(--line); border-radius:999px; font:500 .72rem var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.p-head h3{font-size:clamp(1.5rem,2.8vw,2.1rem)}
+.p-head p{color:var(--muted)}
+.gallery{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 22px}
+.gallery figure{margin:0; display:grid; grid-template-columns:minmax(0,1fr); gap:10px; align-content:start}
+.gallery img{width:100%; height:auto}
+.gallery figcaption h4{margin:0 0 3px; font:700 1rem var(--display)}
+.gallery figcaption p{font-size:.9rem; color:var(--muted)}
+.fine{margin-top:20px; font-size:.85rem; color:var(--muted)}
+.dec{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px; margin-top:34px}
+.dec article{padding-block:18px; border-top:1px solid var(--line)}
+.dec h4{margin:0 0 6px; font:700 1rem var(--display)}
+.dec p{color:var(--muted); font-size:.95rem}
+.cols{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,48px)}
+.card{display:grid; grid-template-columns:minmax(0,1fr); gap:12px; align-content:start}
+.card ul{margin:4px 0 0; padding:0; list-style:none; display:grid; gap:6px}
+.card li{padding-left:20px; position:relative}
+.card li::before{content:""; position:absolute; left:1px; top:.72em; width:9px; height:2px; background:var(--accent)}
+.term{font:400 .85rem/1.7 var(--mono); padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow-x:auto; color:var(--muted); white-space:pre; margin-top:6px}
+.term b{color:var(--accent); font-weight:500}
+.term .c{color:var(--ink)}
+.web{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,5vw,64px); align-items:center}
+.web p{color:var(--muted)}
+.web p + p{margin-top:12px}
+.web .frame{max-width:520px}
+.steps{list-style:none; margin:0; padding:0; counter-reset:s; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:20px}
+.steps li{counter-increment:s; border-top:2px solid var(--ink); padding-top:14px}
+.steps li::before{content:"Etapa " counter(s); display:block; font:500 .72rem var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:8px}
+.steps h4{margin:0 0 6px; font:700 1.02rem var(--display)}
+.steps p{font-size:.9rem; color:var(--muted)}
+.note{margin-top:24px; padding:16px 18px; background:var(--soft); border-radius:10px; max-width:75ch}
+
+/* empresa */
+.rows{display:grid}
+.row{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr); gap:24px; padding-block:18px; border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font-size:1.05rem}
+.row p{color:var(--muted)}
+
+/* experiência */
+.xp{display:grid; gap:0}
+.job{display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr); gap:24px; padding-block:26px; border-top:1px solid var(--line)}
+.job:first-child{border-top:0; padding-top:0}
+.job .when{font:500 .85rem var(--mono); color:var(--accent)}
+.job h3{margin-bottom:2px}
+.job .org{color:var(--muted); font-size:.95rem; margin-bottom:10px}
+.job ul{margin:0; padding:0; list-style:none; display:grid; gap:7px}
+.job li{padding-left:20px; position:relative; color:var(--ink)}
+.job li::before{content:""; position:absolute; left:1px; top:.72em; width:9px; height:2px; background:var(--accent)}
+
+/* formação */
+.edu{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,48px)}
+.edu article{padding-top:16px; border-top:2px solid var(--ink)}
+.edu .when{font:500 .8rem var(--mono); color:var(--accent); margin-bottom:6px}
+.edu p{color:var(--muted); margin-top:6px}
+
+/* github */
+.repos{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.repo{display:grid; gap:6px; padding:16px; border:1px solid var(--line); border-radius:10px; background:var(--surface); text-decoration:none; color:var(--ink); align-content:start}
+.repo:hover{border-color:var(--accent)}
+.repo b{font:600 .98rem var(--display); overflow-wrap:anywhere}
+.repo span{font-size:.88rem; color:var(--muted)}
+.repo em{font:500 .72rem var(--mono); letter-spacing:.05em; text-transform:uppercase; font-style:normal; color:var(--accent)}
+
+/* contato */
+.contact{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:20px}
+.mail{font:500 1rem var(--mono); padding:10px 14px; background:var(--surface); border:1px solid var(--line); border-radius:8px; user-select:all; overflow-wrap:anywhere}
+.ok{font-size:.85rem; color:var(--muted); min-height:1.3em; margin-top:8px}
+footer{border-top:1px solid var(--line); padding-block:28px 40px; color:var(--muted); font-size:.85rem}
+
+
+/* whatsapp */
+.wa-i{width:1.25em; height:1.25em; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.btn.wa{display:inline-flex; align-items:center; gap:9px; background:transparent; color:var(--accent); border:1.5px solid var(--accent); transition:background .2s, color .2s}
+.btn.wa:hover{background:var(--accent); color:var(--accent-ink)}
+.wa-fab{position:fixed; z-index:20; right:max(16px,env(safe-area-inset-right,0px)); bottom:max(16px,env(safe-area-inset-bottom,0px)); width:56px; height:56px; border-radius:50%; display:grid; place-items:center; color:var(--accent); background:var(--bg); border:1.5px solid var(--accent); box-shadow:0 10px 28px -10px rgba(8,17,28,.55); transition:background .2s, color .2s, transform .2s; text-decoration:none}
+.wa-fab .wa-i{width:28px; height:28px}
+.wa-fab:hover{background:var(--accent); color:var(--accent-ink); transform:translateY(-2px)}
+.tel{font:500 .95rem var(--mono); color:var(--muted); margin-top:10px}
+
+/* foto interativa */
+.me{display:flex; align-items:center; gap:20px; margin-bottom:24px; --s:clamp(124px,16vw,164px)}
+.me-photo{position:relative; flex:none; width:var(--s); height:var(--s); padding:0; margin:0; border:0; background:none; border-radius:50%; cursor:pointer; perspective:700px; -webkit-tap-highlight-color:transparent}
+.me-photo .ring{position:absolute; inset:-6px; border-radius:50%; background:conic-gradient(from 0deg, var(--c), var(--m), var(--y), var(--ink), var(--c)); animation:spin 14s linear infinite}
+.me-photo img{position:relative; display:block; width:100%; height:100%; border-radius:50%; object-fit:cover; background:#fff; border:4px solid var(--bg); transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1)); transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.me:hover .ring,.me.open .ring{animation-duration:3.5s}
+.me:hover .me-photo img,.me.open .me-photo img{--sc:1.05}
+.me-photo:active img{--sc:.97}
+.me-side{display:grid; align-items:center; min-width:0}
+.me-side > *{grid-area:1/1}
+.me-hint{font:500 .76rem/1.4 var(--mono); color:var(--muted); transition:opacity .25s, visibility 0s}
+.me-facts{list-style:none; margin:0; padding:0; display:grid; gap:8px; justify-items:start}
+.me-facts li{opacity:0; transform:translateX(-16px); transition:opacity .35s, transform .35s; padding:7px 13px; border:1px solid var(--line); background:var(--surface); border-radius:999px; font:500 .82rem/1.3 var(--mono); max-width:100%}
+.me-facts li:nth-child(2){transition-delay:.07s} .me-facts li:nth-child(3){transition-delay:.14s}
+.me:hover .me-facts li,.me.open .me-facts li,.me:focus-within .me-facts li{opacity:1; transform:none}
+.me:hover .me-hint,.me.open .me-hint,.me:focus-within .me-hint{opacity:0; visibility:hidden; transition:opacity .25s, visibility 0s .25s}
+.me:not(:hover):not(.open):not(:focus-within) .me-facts{pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  .me-photo .ring{animation:none}
+  .me-photo img,.me-facts li{transition:none}
+}
+
+/* carrossel github */
+.gh{--ban-bg:#0A1424; --ban-ink:#EAF1F8; --ban-muted:#A9BACD; --ban-line:rgba(234,241,248,.15); position:relative; display:grid; grid-template-columns:minmax(0,1fr); gap:14px}
+.gh:focus-visible{outline:3px solid var(--accent); outline-offset:6px; border-radius:22px}
+.stage{position:relative; border-radius:20px; overflow:hidden; background:var(--ban-bg); color:var(--ban-ink); border:1px solid var(--ban-line); box-shadow:0 30px 60px -34px rgba(4,10,18,.7); --gx:72%; --gy:28%}
+.stage::after{content:""; position:absolute; inset:0; pointer-events:none; z-index:1; background:radial-gradient(420px circle at var(--gx) var(--gy), rgba(255,255,255,.07), transparent 62%)}
+.viewport{overflow:hidden; touch-action:pan-y}
+.track{display:flex; transition:transform .7s cubic-bezier(.65,0,.2,1)}
+.slide{flex:0 0 100%; min-width:0; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(20px,4vw,52px); align-items:center; padding:clamp(28px,4.6vw,56px) clamp(24px,5.4vw,68px) clamp(36px,5vw,64px); background:radial-gradient(60% 85% at 94% 0%, var(--ac-soft), transparent 70%), var(--ban-bg)}
+.slide[data-ac="c"]{--ac:var(--c); --ac-btn:#38C4F5; --ac-soft:rgba(0,174,239,.30)}
+.slide[data-ac="m"]{--ac:var(--m); --ac-btn:#FF4DB8; --ac-soft:rgba(236,0,140,.28)}
+.slide[data-ac="y"]{--ac:var(--y); --ac-btn:#FFD500; --ac-soft:rgba(255,213,0,.22)}
+.kicker{display:flex; gap:10px; align-items:center; font:500 .74rem/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ban-muted)}
+.kicker i{width:10px; height:10px; border-radius:50%; background:var(--ac); display:block; box-shadow:0 0 14px var(--ac)}
+.slide h3{font-size:clamp(1.6rem,3.2vw,2.4rem); margin:14px 0 12px; color:var(--ban-ink)}
+.slide p{color:var(--ban-muted)}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 0; padding:0; list-style:none}
+.chips li{padding:5px 11px; border:1px solid var(--ban-line); border-radius:999px; font:500 .78rem var(--mono); color:var(--ban-ink); background:rgba(255,255,255,.04)}
+.slide .actions{margin-top:24px}
+.slide .btn.primary{background:var(--ac-btn); border-color:var(--ac-btn); color:#0A1424}
+.slide .btn.ghost{color:var(--ban-ink); border-color:var(--ban-line)}
+.slide .btn.ghost:hover{border-color:var(--ac-btn)}
+.slide a:focus-visible,.stage button:focus-visible{outline-color:#fff}
+.arrow{position:absolute; top:50%; translate:0 -50%; width:46px; height:46px; border-radius:50%; border:1px solid var(--ban-line); background:rgba(10,20,36,.72); color:var(--ban-ink); cursor:pointer; display:grid; place-items:center; z-index:2; backdrop-filter:blur(6px); transition:background .2s, transform .2s}
+.arrow:hover{background:rgba(255,255,255,.16)}
+.arrow.prev{left:14px} .arrow.next{right:14px}
+.arrow svg{width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+.pp{position:absolute; top:14px; right:14px; z-index:2; padding:7px 13px; border-radius:999px; border:1px solid var(--ban-line); background:rgba(10,20,36,.72); color:var(--ban-ink); font:500 .76rem var(--mono); letter-spacing:.05em; cursor:pointer; backdrop-filter:blur(6px)}
+.pp:hover{background:rgba(255,255,255,.16)}
+.tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+.tab{position:relative; overflow:hidden; text-align:left; padding:14px 16px 17px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); cursor:pointer; display:grid; gap:2px; font-family:var(--body); transition:border-color .2s, transform .2s}
+.tab:hover{transform:translateY(-2px)}
+.tab[data-ac="c"]{--ac:var(--c)} .tab[data-ac="m"]{--ac:var(--m)} .tab[data-ac="y"]{--ac:var(--y)}
+.tab .t{font:600 .95rem var(--display); padding-right:18px}
+.tab .s{font-size:.8rem; color:var(--muted)}
+.tab .dot{position:absolute; top:16px; right:16px; width:9px; height:9px; border-radius:50%; background:var(--ac)}
+.tab .bar{position:absolute; left:0; bottom:0; height:3px; width:0; background:var(--ac)}
+.tab[aria-current="true"]{border-color:var(--ac)}
+.tab[aria-current="true"] .bar{animation:fill 7s linear forwards}
+.gh.is-paused .tab[aria-current="true"] .bar{animation-play-state:paused}
+@keyframes fill{from{width:0}to{width:100%}}
+.gh-foot{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px}
+.gh-foot span{color:var(--muted); font-size:.9rem}
+
+/* visuais dos slides */
+.vis{justify-self:center; width:100%; max-width:440px}
+.lcd{display:grid; gap:16px}
+.lcd-screen{padding:18px 20px; border-radius:10px; background:#12408A; border:4px solid #0B1A33; font:500 clamp(.9rem,2.4vw,1.15rem)/1.5 var(--mono); letter-spacing:.12em; color:#EAF4FF; box-shadow:inset 0 0 24px rgba(0,0,0,.4)}
+.lcd-line{display:block; position:relative; height:1.5em; white-space:nowrap}
+.lcd-line span{position:absolute; left:0; top:0}
+.lcd-line .ok,.lcd-line .no{opacity:0}
+.lcd-line .ok{animation:showOk 9s infinite}
+.lcd-line .no{animation:showNo 9s infinite}
+.hw{display:flex; align-items:center; gap:18px; flex-wrap:wrap; font:500 .75rem var(--mono); color:var(--ban-muted)}
+.led{display:inline-block; width:14px; height:14px; border-radius:50%; opacity:.22; vertical-align:-2px; margin-right:6px}
+.led.g{background:#37E08B; box-shadow:0 0 14px #37E08B; animation:ledOk 9s infinite}
+.led.r{background:#FF4D5E; box-shadow:0 0 14px #FF4D5E; animation:ledNo 9s infinite}
+.keys{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:200px}
+.keys b{display:grid; place-items:center; height:34px; border-radius:8px; border:1px solid var(--ban-line); background:rgba(255,255,255,.05); font:500 .85rem var(--mono); color:var(--ban-ink)}
+@keyframes showOk{0%,30%{opacity:0} 34%,60%{opacity:1} 64%,100%{opacity:0}}
+@keyframes showNo{0%,63%{opacity:0} 67%,93%{opacity:1} 97%,100%{opacity:0}}
+@keyframes ledOk{0%,30%{opacity:.22} 34%,60%{opacity:1} 64%,100%{opacity:.22}}
+@keyframes ledNo{0%,63%{opacity:.22} 67%,93%{opacity:1} 97%,100%{opacity:.22}}
+.viz{display:grid; gap:16px; padding:22px; border:1px solid var(--ban-line); border-radius:16px; background:rgba(255,255,255,.04)}
+.viz .cap{font:500 .72rem var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--ban-muted)}
+.split{display:flex; height:18px; border-radius:999px; overflow:hidden; background:var(--ban-line)}
+.split i{display:block; height:100%}
+.legend{display:flex; flex-wrap:wrap; gap:6px 16px; font:500 .8rem var(--mono); color:var(--ban-ink)}
+.legend span::before{content:""; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; background:var(--k)}
+.find{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.find li{padding-left:22px; position:relative; color:var(--ban-ink); font-size:.93rem}
+.find li::before{content:""; position:absolute; left:2px; top:.7em; width:10px; height:2px; background:var(--ac)}
+.shotframe{border:1px solid var(--ban-line); border-radius:14px; overflow:hidden; background:#0F1B2A; box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.shotframe .bar2{display:flex; gap:6px; padding:9px 12px; border-bottom:1px solid var(--ban-line)}
+.shotframe .bar2 i{width:9px; height:9px; border-radius:50%; background:var(--ban-line); display:block}
+.shotframe img{display:block; width:100%; height:auto}
+
+@media (max-width:860px){
+  .slide{grid-template-columns:minmax(0,1fr); padding-top:56px}
+  .arrow{display:none}
+  .vis{max-width:none}
+}
+@media (max-width:560px){
+  .tabs{gap:6px}
+  .tab{padding:10px 10px 13px}
+  .tab .s{display:none}
+  .tab .t{font-size:.82rem; padding-right:12px}
+  .tab .dot{top:12px; right:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .track{transition:none}
+  .lcd-line .ok,.lcd-line .no,.led{animation:none}
+  .tab[aria-current="true"] .bar{animation:none; width:100%}
+}
+
+/* zoom */
+dialog{border:0; padding:0; background:transparent; max-width:min(1200px,96vw); width:100%}
+dialog::backdrop{background:rgba(4,10,18,.8)}
+dialog img{display:block; width:100%; height:auto; border-radius:10px; background:var(--surface)}
+dialog .x{display:block; margin:0 0 10px auto}
+
+@media (max-width:960px){
+  .hero,.two,.web,.cols,.edu{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery,.repos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts div:nth-child(3){border-left:0; padding-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .steps,.gallery,.repos,.dec{grid-template-columns:minmax(0,1fr)}
+  .row,.job{grid-template-columns:minmax(0,1fr); gap:6px}
+  .nav{gap:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="inks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Wellington Moreira da Silva</div>
+    <nav class="nav" aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#wm">WM Printty</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#formacao">Formação</a>
+      <a href="#github">GitHub</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="me" id="me">
+          <button class="me-photo" id="mePhoto" type="button" aria-expanded="false" aria-controls="meFacts" aria-label="Foto de Wellington Moreira da Silva. Ative para ver os destaques.">
+            <span class="ring" aria-hidden="true"></span>
+            <img src="img/wellington.webp" alt="Wellington Moreira da Silva, de blazer preto" width="640" height="640">
+          </button>
+          <div class="me-side">
+            <span class="me-hint" aria-hidden="true">Passe o mouse ou toque na foto</span>
+            <ul class="me-facts" id="meFacts">
+              <li>15+ anos em TI, desde 2006</li>
+              <li>Fundador da WM Printty</li>
+              <li>Sistemas e sites com IA</li>
+            </ul>
+          </div>
+        </div>
+        <div class="os label"><span>OS-2026-WM</span><span>Portfólio</span></div>
+        <h1>Wellington Moreira da Silva</h1>
+        <p class="role">Profissional de TI · Sistemas e sites com IA</p>
+        <p class="lead">Mais de 15 anos em TI, do suporte técnico à gestão de equipes de campo. Hoje dirijo a WM Printty e crio, com assistentes de IA, os sistemas e sites que a empresa usa e oferece aos clientes.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projetos">Ver o que eu criei</a>
+          <a class="btn ghost" href="https://github.com/Welltros" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/wellington-m-silva-7376051aa" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn wa" href="https://wa.me/5521966196166?text=Ol%C3%A1%2C%20Wellington!%20Vi%20o%20seu%20portf%C3%B3lio." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img class="shot" src="img/painel.png" alt="Painel do WMSystems, sistema criado por Wellington, com ordens de serviço, estoque crítico e ranking de técnicos" width="1600" height="1000">
+      </div>
+    </div>
+
+    <div class="facts">
+      <div><b>15+</b><span>anos de experiência em TI, desde 2006</span></div>
+      <div><b>3</b><span>sistemas criados: WMSystems, NFSe Colect e WMColege</span></div>
+      <div><b>2021</b><span>ano em que fundei a WM Printty</span></div>
+      <div><b>2024</b><span>ano de formatura em Ciência da Computação, Estácio</span></div>
+    </div>
+
+    <section id="sobre">
+      <div class="two">
+        <div>
+          <div class="head">
+            <span class="label">Sobre mim</span>
+            <h2>Do suporte técnico ao software feito com IA</h2>
+          </div>
+          <div class="txt">
+            <p>Comecei em TI em 2006, no suporte técnico de concessionárias, cuidando de redes, servidores e do ERP. Depois liderei uma equipe de 8 técnicos de campo e, em 2021, fundei a <b>WM Printty</b>, empresa de manutenção e locação de impressoras e computadores no Rio de Janeiro.</p>
+            <p>Foi no dia a dia da empresa que vi o que faltava: ordem de serviço em caderno, peça saindo do estoque sem registro, nota fiscal digitada de novo. Em vez de procurar outra planilha, passei a construir software com <b>inteligência artificial</b>: eu levanto o processo, oriento o assistente de IA, reviso o que ele escreve, testo e instalo.</p>
+            <p>Também criei sites e produzi conteúdo digital, com vídeos e imagens feitos com IA. Sou formado em Ciência da Computação e estou concluindo o certificado Google Data Analytics.</p>
+          </div>
+        </div>
+        <dl class="skills">
+          <div><dt>IA e desenvolvimento</dt><dd>Assistentes de IA de código, engenharia de prompts, revisão e testes do código gerado</dd></div>
+          <div><dt>Sistemas e dados</dt><dd>Node.js, PostgreSQL, SQL, Python (fundamentos), Jupyter</dd></div>
+          <div><dt>Web</dt><dd>HTML, CSS, JavaScript e Bootstrap</dd></div>
+          <div><dt>Infraestrutura</dt><dd>Windows Server, Linux, redes, backup, suporte presencial e remoto</dd></div>
+          <div><dt>Negócio</dt><dd>Contratos, fornecedores, faturamento, relacionamento com clientes</dd></div>
+          <div><dt>Idiomas</dt><dd>Português nativo, inglês intermediário com boa leitura técnica</dd></div>
+          <div><dt>Em aprendizado</dt><dd>Automação com n8n e APIs de modelos de IA</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="head">
+        <span class="label">Projetos</span>
+        <h2>O que eu criei</h2>
+        <p>O código é escrito por assistentes de IA sob a minha direção. O que é meu é o problema, as regras de negócio, a revisão do que a IA entrega e os testes.</p>
+      </div>
+
+      <div class="proj">
+        <div>
+          <div class="p-head">
+            <span class="tag">Em uso na WM Printty</span>
+            <h3>WMSystems, sistema de gestão para serviços e locação</h3>
+            <p>Controla ordens de serviço, estoque de peças, notas fiscais de serviço e atendimento por WhatsApp. É instalado no computador do cliente e funciona por assinatura mensal, com período de avaliação.</p>
+          </div>
+          <div class="gallery">
+            <figure>
+              <img class="shot frame" src="img/ordens.png" alt="Lista de ordens de serviço com status, técnico responsável e valor" width="1600" height="1000">
+              <figcaption><h4>Ordens de serviço</h4><p>Abertura, andamento e conclusão de cada chamado. Numeração no padrão <span class="mono">OS-AAAAMM-NNNN</span>.</p></figcaption>
+            </figure>
+            <figure>
+              <img class="shot frame" src="img/estoque.png" alt="Controle de estoque de peças e toners com alerta de estoque baixo" width="1600" height="1000">
+              <figcaption><h4>Estoque de peças</h4><p>Quantidade mínima por item, alerta de estoque baixo e histórico de movimentação.</p></figcaption>
+            </figure>
+            <figure>
+              <img class="shot frame" src="img/nfse-emissor.png" alt="Emissor nacional de NFS-e com status da conexão com a Receita" width="1600" height="1000">
+              <figcaption><h4>Emissor de NFS-e</h4><p>Emissão pelo Padrão Nacional da Receita, com certificado digital A1.</p></figcaption>
+            </figure>
+            <figure>
+              <img class="shot frame" src="img/nfse-nova.png" alt="Formulário de nova nota fiscal de serviço em quatro etapas" width="1600" height="1000">
+              <figcaption><h4>Nova nota de serviço</h4><p>Formulário em quatro etapas que monta a DPS, com o cálculo do ISS na tela.</p></figcaption>
+            </figure>
+            <figure>
+              <img class="shot frame" src="img/clientes.png" alt="Cadastro de clientes com busca por nome ou CNPJ" width="1600" height="1000">
+              <figcaption><h4>Clientes</h4><p>Cadastro com busca por nome ou CPF/CNPJ, que preenche a ordem de serviço.</p></figcaption>
+            </figure>
+            <figure>
+              <img class="shot frame" src="img/relatorios.png" alt="Relatório gerencial de serviços com total por período" width="1600" height="1000">
+              <figcaption><h4>Relatórios</h4><p>Serviços, estoque e desempenho da equipe, prontos para imprimir ou salvar em PDF.</p></figcaption>
+            </figure>
+          </div>
+          <p class="fine">Clique em uma imagem para ampliar. As telas mostram dados de demonstração: empresas, CNPJs e pessoas são fictícios.</p>
+          <div class="dec">
+            <article><h4>Instalado no cliente, não hospedado</h4><p>Quando o computador já tem um PostgreSQL e eu não tenho a senha dele, o instalador cria um segundo servidor ao lado, em porta livre, em vez de travar.</p></article>
+            <article><h4>Nenhum número inventado na tela</h4><p>Só entra na tela a frase que tenha uma linha de código que a cumpra. Sem como medir, a tela mostra um traço.</p></article>
+            <article><h4>Licença por assinatura, sem servidor</h4><p>A chave é assinada com Ed25519 e validada no próprio computador, com período de avaliação e bloqueio de gravação quando a assinatura vence.</p></article>
+            <article><h4>Atualização sem perder dados</h4><p>O atualizador troca o programa e preserva o banco. Testei o instalador numa máquina virtual Windows Server e registrei cada falha num diário de erros.</p></article>
+          </div>
+        </div>
+
+        <div class="cols">
+          <div class="card">
+            <span class="tag">Aplicativo para Windows</span>
+            <h3>NFSe Colect, coletor de XML de NFS-e</h3>
+            <p>Para escritórios de contabilidade. Baixa as notas de vários CNPJs a partir do Ambiente de Dados Nacional, usando o certificado A1 de cada empresa.</p>
+            <ul>
+              <li>Download automático com agendamento, por empresa</li>
+              <li>Filtro por período e exportação em ZIP, Excel, CSV e PDF</li>
+              <li>DANFSe no formato nacional, com QR code</li>
+              <li>Licença por número de empresas</li>
+            </ul>
+            <div class="term" role="img" aria-label="Organização das pastas de XML por CNPJ e mês"><span class="c">xml\</span>
+<b> └─ </b>CNPJ\
+<b>    └─ </b>AAAA-MM\
+<b>       └─ </b>chave-da-nota.xml</div>
+          </div>
+          <div class="card">
+            <span class="tag">Em desenvolvimento</span>
+            <h3>WMColege, gestão escolar</h3>
+            <p>Construído sobre a mesma base do WMSystems: login, licença, notas fiscais e instalador. Ainda não foi instalado em uma escola.</p>
+            <ul>
+              <li>Turmas, alunos e responsáveis, com mais de um responsável por aluno</li>
+              <li>Disciplinas, professores e notas por período letivo</li>
+              <li>Agenda de observações por aluno, com histórico de quem registrou</li>
+              <li>Boletim escolar para imprimir, de um aluno ou de uma turma</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="web">
+          <div>
+            <div class="p-head">
+              <span class="tag">Site e conteúdo digital com IA</span>
+              <h3>Bazar Jalevy, site, vídeos e imagens</h3>
+            </div>
+            <p>Criei com um agente de IA o site de uma papelaria e ferragens da Vila da Penha, no Rio de Janeiro, aberta desde 1995. Todo o conteúdo digital é trabalho meu: os vídeos, incluindo o de apresentação da loja, e as imagens.</p>
+            <p>O site mostra o que a loja vende, a galeria, os depoimentos de clientes e o botão de WhatsApp para pedir carimbo ou tirar dúvidas. O código está no meu GitHub.</p>
+            <div class="actions">
+              <a class="btn primary" href="https://bazarjalevy.com/" target="_blank" rel="noopener">Abrir bazarjalevy.com</a>
+              <a class="btn ghost" href="https://github.com/Welltros/Site-BazarJalevy" target="_blank" rel="noopener">Ver o código</a>
+            </div>
+          </div>
+          <div class="frame">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="img/bazarjalevy.jpg" alt="Página inicial do site do Bazar Jalevy, com a fachada da loja na Vila da Penha" width="558" height="349">
+          </div>
+        </div>
+
+        <div>
+          <div class="p-head">
+            <h3>Como eu trabalho com IA</h3>
+          </div>
+          <ol class="steps">
+            <li><h4>Levantar</h4><p>Descrevo o processo como acontece hoje no balcão e no campo: chamado, peça, nota, cobrança.</p></li>
+            <li><h4>Especificar</h4><p>Escrevo o que o módulo deve fazer em linguagem de negócio e oriento o assistente de IA.</p></li>
+            <li><h4>Revisar</h4><p>Leio o que a IA gerou, uso na tela, confiro no banco de dados e peço correção.</p></li>
+            <li><h4>Testar</h4><p>Regras sensíveis têm testes automatizados: licença, financeiro, datas úteis, numeração de OS e login.</p></li>
+            <li><h4>Instalar</h4><p>Instalador e atualizador para Windows, e um diário com a causa e a correção de cada erro.</p></li>
+          </ol>
+          <p class="note">Documentei cada módulo, com o que deu errado no caminho e por quê, para que outra pessoa ou outra IA consiga reconstruir a mesma função em outro sistema.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="wm">
+      <div class="two">
+        <div class="head" style="margin:0">
+          <span class="label">A empresa</span>
+          <h2>WM Printty, fundada em 2021</h2>
+          <p>Fundei a WM Printty no Rio de Janeiro para atender empresas com impressoras e TI. Hoje a empresa atende de 15 a 20 clientes empresariais e mantém um parque de 30 a 40 impressoras e multifuncionais.</p>
+        </div>
+        <div class="rows">
+          <div class="row"><h3>Manutenção de impressoras</h3><p>Instalação, configuração em rede e manutenção preventiva e corretiva, com técnico de campo.</p></div>
+          <div class="row"><h3>Locação de impressoras e computadores</h3><p>Equipamentos alugados, com contrato, faturamento e acompanhamento de cada máquina.</p></div>
+          <div class="row"><h3>Configuração de redes</h3><p>Rede organizada para impressora, computador e internet funcionarem juntos, com segurança e backup.</p></div>
+          <div class="row"><h3>Criação de conteúdo com IA</h3><p>Sites, vídeos e imagens produzidos com inteligência artificial.</p></div>
+          <div class="row"><h3>Aplicações para empresas</h3><p>Sistemas sob medida: WMSystems, NFSe Colect e WMColege.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="head">
+        <span class="label">Experiência profissional</span>
+        <h2>Mais de 15 anos em TI</h2>
+      </div>
+      <div class="xp">
+        <div class="job">
+          <div class="when">2021 até hoje</div>
+          <div>
+            <h3>Proprietário e gestor de TI</h3>
+            <div class="org">WM Printty, Rio de Janeiro</div>
+            <ul>
+              <li>Fundei e dirijo a empresa, com suporte técnico, manutenção e locação de impressoras para 15 a 20 clientes empresariais.</li>
+              <li>Gestão de um parque de 30 a 40 impressoras e multifuncionais: instalação, configuração em rede e manutenção preventiva e corretiva.</li>
+              <li>Negociação com 3 a 4 fornecedores, compra de peças, faturamento e controle financeiro dos contratos.</li>
+              <li>Criei com IA o WMSystems, o NFSe Colect e o WMColege, que automatizam processos da empresa e dos clientes.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">2015 a 2020</div>
+          <div>
+            <h3>Gestor de TI</h3>
+            <div class="org">Novimpress Soluções Digitais, Rio de Janeiro</div>
+            <ul>
+              <li>Supervisionei uma equipe de 8 técnicos de campo, com roteirização por região e treinamento em diagnóstico, o que reduziu os chamados repetidos.</li>
+              <li>Liderei projetos de instalação, configuração e segurança de redes de clientes e soluções de impressão sob medida.</li>
+              <li>Administrei a plataforma interna de gestão Softlux, garantindo a operação diária.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">2009 a 2014</div>
+          <div>
+            <h3>Técnico de suporte de TI</h3>
+            <div class="org">Distac, rede de concessionárias Volkswagen</div>
+            <ul>
+              <li>Suporte a cerca de 100 usuários na matriz e nas filiais, com média de 80 chamados por mês (níveis 1 e 2), incluindo o ERP SERCON.</li>
+              <li>Atualizações diretas em SQL nas tabelas do ERP, melhorando a integridade e a precisão dos dados.</li>
+              <li>Administração de redes Microsoft e servidores Linux, rotinas de backup e instalação de 50 a 60 câmeras de segurança.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">2006 a 2009</div>
+          <div>
+            <h3>Técnico de suporte de TI</h3>
+            <div class="org">Diga, rede de concessionárias Ford</div>
+            <ul>
+              <li>Suporte técnico em plataformas Microsoft e no ERP SERCON para 10 usuários, e administração dos servidores Linux da operação.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formacao">
+      <div class="head">
+        <span class="label">Formação</span>
+        <h2>Ciência da Computação e análise de dados</h2>
+      </div>
+      <div class="edu">
+        <article>
+          <div class="when">2021 a 2024</div>
+          <h3>Bacharelado em Ciência da Computação</h3>
+          <p>Universidade Estácio de Sá. Sistemas, redes e bancos de dados. Trabalho final: análise de dados com a base de dados do Spotify.</p>
+        </article>
+        <article>
+          <div class="when">Em andamento</div>
+          <h3>Google Data Analytics Professional Certificate</h3>
+          <p>Análise de dados com planilhas, SQL e visualização.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="github">
+      <div class="head">
+        <span class="label">GitHub</span>
+        <h2>Projetos em destaque</h2>
+        <p>Três dos meus repositórios públicos. Passe o mouse para pausar e escolha o que quer ver, ou arraste no celular.</p>
+      </div>
+
+      <div class="gh" id="gh" role="region" aria-roledescription="carrossel" aria-label="Projetos em destaque no GitHub" tabindex="0">
+        <div class="stage" id="stage">
+          <button class="pp" id="pp" type="button" aria-label="Pausar a troca automática">Pausar</button>
+          <button class="arrow prev" id="prev" type="button" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="arrow next" id="next" type="button" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          <div class="viewport" id="viewport">
+            <div class="track" id="track" aria-live="off">
+
+              <article class="slide" data-ac="m" role="group" aria-roledescription="slide" aria-label="1 de 3: Tranca eletrônica com Arduino">
+                <div>
+                  <div class="kicker"><i></i>C++ · Arduino</div>
+                  <h3>Tranca eletrônica com senha</h3>
+                  <p>Fechadura de segurança controlada por Arduino. A pessoa digita a senha no teclado, o LCD mostra o resultado e o servo abre a tranca por alguns segundos. LED verde e buzzer indicam acesso liberado, e o LED vermelho indica acesso negado.</p>
+                  <ul class="chips"><li>Arduino</li><li>Teclado 3x4</li><li>LCD 16x2</li><li>Servo motor</li><li>LED e buzzer</li></ul>
+                  <div class="actions"><a class="btn primary" href="https://github.com/Welltros/Projeto-de-tranca-eletr-nica-com-arduino" target="_blank" rel="noopener">Ver no GitHub</a></div>
+                </div>
+                <div class="vis lcd" role="img" aria-label="Ilustração do display LCD da tranca, que alterna entre as mensagens DIGITE A SENHA, ACESSO LIBERADO e ACESSO NEGADO">
+                  <div class="lcd-screen">
+                    <span class="lcd-line"><span>DIGITE A SENHA</span></span>
+                    <span class="lcd-line"><span class="ok">ACESSO LIBERADO</span><span class="no">ACESSO NEGADO</span></span>
+                  </div>
+                  <div class="hw"><span><i class="led g"></i>LED verde</span><span><i class="led r"></i>LED vermelho</span></div>
+                  <div class="keys" aria-hidden="true"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>*</b><b>0</b><b>#</b></div>
+                </div>
+              </article>
+
+              <article class="slide" data-ac="c" role="group" aria-roledescription="slide" aria-label="2 de 3: Análise de músicas do Spotify" aria-hidden="true" inert>
+                <div>
+                  <div class="kicker"><i></i>Jupyter Notebook · Dados</div>
+                  <h3>Análise de músicas do Spotify (2023)</h3>
+                  <p>Exploração da base Top Spotify Songs 2023, do Kaggle, para encontrar padrões de popularidade por gênero, mês de lançamento e colaborações. Foi o meu trabalho final da faculdade.</p>
+                  <ul class="chips"><li>Python</li><li>pandas</li><li>seaborn</li><li>matplotlib</li></ul>
+                  <div class="actions"><a class="btn primary" href="https://github.com/Welltros/An-lise-de-dados" target="_blank" rel="noopener">Ver no GitHub</a></div>
+                </div>
+                <div class="vis viz">
+                  <div class="cap">Gênero das 20 músicas mais populares</div>
+                  <div class="split" role="img" aria-label="14 músicas Pop, 4 Hip Hop e 2 Outros"><i style="width:70%; background:var(--c)"></i><i style="width:20%; background:var(--m)"></i><i style="width:10%; background:var(--y)"></i></div>
+                  <div class="legend"><span style="--k:var(--c)">Pop 14</span><span style="--k:var(--m)">Hip Hop 4</span><span style="--k:var(--y)">Outros 2</span></div>
+                  <ul class="find">
+                    <li>Sem correlação significativa entre as características musicais e os streams.</li>
+                    <li>Setembro e janeiro foram os meses mais favoráveis para lançamentos.</li>
+                    <li>Músicas com 1 colaborador tiveram, em média, mais streams.</li>
+                  </ul>
+                  <div class="cap">Gêneros atribuídos manualmente nesta amostra</div>
+                </div>
+              </article>
+
+              <article class="slide" data-ac="y" role="group" aria-roledescription="slide" aria-label="3 de 3: Site do Bazar Jalevy" aria-hidden="true" inert>
+                <div>
+                  <div class="kicker"><i></i>JavaScript · Site com IA</div>
+                  <h3>Site do Bazar Jalevy</h3>
+                  <p>Site de uma papelaria e ferragens da Vila da Penha, criado com um agente de IA. Tem as categorias de produtos, galeria, depoimentos e botão de WhatsApp. Os vídeos e as imagens do site são trabalho meu.</p>
+                  <ul class="chips"><li>JavaScript</li><li>Agente de IA</li><li>Vídeos com IA</li><li>Imagens com IA</li></ul>
+                  <div class="actions">
+                    <a class="btn primary" href="https://bazarjalevy.com/" target="_blank" rel="noopener">Abrir o site</a>
+                    <a class="btn ghost" href="https://github.com/Welltros/Site-BazarJalevy" target="_blank" rel="noopener">Ver no GitHub</a>
+                  </div>
+                </div>
+                <div class="vis">
+                  <div class="shotframe">
+                    <div class="bar2" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <img src="img/bazarjalevy.jpg" alt="Página inicial do site do Bazar Jalevy, com a fachada da loja na Vila da Penha" width="558" height="349">
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs" id="tabs" role="group" aria-label="Escolher projeto">
+          <button class="tab" type="button" data-ac="m" aria-current="true"><span class="dot"></span><span class="t">Tranca eletrônica</span><span class="s">C++ · Arduino</span><span class="bar"></span></button>
+          <button class="tab" type="button" data-ac="c" aria-current="false"><span class="dot"></span><span class="t">Análise do Spotify</span><span class="s">Python · Dados</span><span class="bar"></span></button>
+          <button class="tab" type="button" data-ac="y" aria-current="false"><span class="dot"></span><span class="t">Site Bazar Jalevy</span><span class="s">JavaScript · IA</span><span class="bar"></span></button>
+        </div>
+
+        <div class="gh-foot">
+          <span>Há mais repositórios no meu perfil.</span>
+          <a class="btn primary" href="https://github.com/Welltros" target="_blank" rel="noopener">Ver todos no GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="two">
+        <div>
+          <div class="head" style="margin-bottom:0">
+            <span class="label">Contato</span>
+            <h2>Vamos conversar</h2>
+            <p>Disponível para novas oportunidades em TI, automação e desenvolvimento com IA, e para projetos de sistemas e sites pela WM Printty.</p>
+          </div>
+          <div class="contact">
+            <span class="mail" id="email">wellmoreiradasilva@gmail.com</span>
+            <button class="btn ghost" id="copiar" type="button">Copiar e-mail</button>
+          </div>
+          <p class="ok" id="aviso" role="status" aria-live="polite"></p>
+          <p class="tel">WhatsApp: (21) 96619-6166</p>
+        </div>
+        <div class="actions" style="margin-top:0; align-content:start">
+          <a class="btn wa" href="https://wa.me/5521966196166?text=Ol%C3%A1%2C%20Wellington!%20Vi%20o%20seu%20portf%C3%B3lio." target="_blank" rel="noopener"><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+          <a class="btn primary" href="https://www.linkedin.com/in/wellington-m-silva-7376051aa" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn primary" href="https://github.com/Welltros" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Wellington Moreira da Silva, Rio de Janeiro. Disponibilidade imediata.</footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol></svg>
+
+<a class="wa-fab" href="https://wa.me/5521966196166?text=Ol%C3%A1%2C%20Wellington!%20Vi%20o%20seu%20portf%C3%B3lio." target="_blank" rel="noopener" aria-label="Falar com Wellington no WhatsApp"><svg class="wa-i" aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<dialog id="zoom" aria-label="Imagem ampliada">
+  <button class="btn primary x" id="fechar" type="button">Fechar</button>
+  <img id="zoomimg" alt="">
+</dialog>
+
+<script>
+(function(){
+  var dlg=document.getElementById('zoom'), img=document.getElementById('zoomimg');
+  document.querySelectorAll('img.shot').forEach(function(el){
+    el.addEventListener('click',function(){
+      img.src=el.getAttribute('src'); img.alt=el.alt;
+      if(dlg.showModal){dlg.showModal();}
+    });
+  });
+  document.getElementById('fechar').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){ if(e.target===dlg){dlg.close();} });
+  var aviso=document.getElementById('aviso');
+  document.getElementById('copiar').addEventListener('click',function(){
+    var txt=document.getElementById('email').textContent.trim();
+    function fallback(){
+      var r=document.createRange(); r.selectNodeContents(document.getElementById('email'));
+      var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      aviso.textContent='E-mail selecionado. Use Ctrl+C para copiar.';
+    }
+    try{ navigator.clipboard.writeText(txt).then(function(){aviso.textContent='E-mail copiado.';},fallback); }
+    catch(e){ fallback(); }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var gh=document.getElementById('gh'); if(!gh){return;}
+  var track=document.getElementById('track'), stage=document.getElementById('stage'), viewport=document.getElementById('viewport');
+  var slides=[].slice.call(gh.querySelectorAll('.slide')), tabs=[].slice.call(gh.querySelectorAll('.tab'));
+  var pp=document.getElementById('pp');
+  var reduce=!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var idx=0, userPaused=reduce, hoverPaused=false, focusPaused=false, offscreen=false;
+
+  function render(){
+    track.style.transform='translateX(-'+(idx*100)+'%)';
+    slides.forEach(function(s,i){
+      if(i===idx){ s.removeAttribute('inert'); s.removeAttribute('aria-hidden'); }
+      else { s.setAttribute('inert',''); s.setAttribute('aria-hidden','true'); }
+    });
+    tabs.forEach(function(t,i){
+      t.setAttribute('aria-current', i===idx ? 'true' : 'false');
+      t.querySelector('.bar').style.animation='none';
+    });
+    void gh.offsetWidth;
+    tabs[idx].querySelector('.bar').style.animation='';
+  }
+  function go(n){ idx=(n+slides.length)%slides.length; render(); }
+  function sync(){
+    var paused=userPaused||hoverPaused||focusPaused||offscreen;
+    gh.classList.toggle('is-paused', paused);
+    track.setAttribute('aria-live', paused ? 'polite' : 'off');
+    pp.textContent = userPaused ? 'Reproduzir' : 'Pausar';
+    pp.setAttribute('aria-label', userPaused ? 'Retomar a troca automática' : 'Pausar a troca automática');
+  }
+
+  gh.addEventListener('animationend', function(e){
+    if(e.animationName==='fill' && !userPaused){ go(idx+1); }
+  });
+  tabs.forEach(function(t,i){ t.addEventListener('click', function(){ go(i); }); });
+  document.getElementById('prev').addEventListener('click', function(){ go(idx-1); });
+  document.getElementById('next').addEventListener('click', function(){ go(idx+1); });
+  pp.addEventListener('click', function(){ userPaused=!userPaused; sync(); });
+  gh.addEventListener('keydown', function(e){
+    if(e.key==='ArrowLeft'){ go(idx-1); e.preventDefault(); }
+    if(e.key==='ArrowRight'){ go(idx+1); e.preventDefault(); }
+  });
+
+  stage.addEventListener('mouseenter', function(){ hoverPaused=true; sync(); });
+  stage.addEventListener('mouseleave', function(){ hoverPaused=false; sync(); });
+  gh.addEventListener('focusin', function(e){
+    var kb=false; try{ kb=e.target.matches(':focus-visible'); }catch(err){}
+    focusPaused=kb; sync();
+  });
+  gh.addEventListener('focusout', function(){ focusPaused=false; sync(); });
+
+  var sx=0, sy=0, tracking=false;
+  viewport.addEventListener('pointerdown', function(e){ tracking=true; sx=e.clientX; sy=e.clientY; });
+  viewport.addEventListener('pointerup', function(e){
+    if(!tracking){return;} tracking=false;
+    var dx=e.clientX-sx, dy=e.clientY-sy;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){ go(idx + (dx<0 ? 1 : -1)); }
+  });
+  viewport.addEventListener('pointercancel', function(){ tracking=false; });
+
+  if(!reduce && window.matchMedia && matchMedia('(hover: hover)').matches){
+    stage.addEventListener('pointermove', function(e){
+      var r=stage.getBoundingClientRect();
+      stage.style.setProperty('--gx', ((e.clientX-r.left)/r.width*100)+'%');
+      stage.style.setProperty('--gy', ((e.clientY-r.top)/r.height*100)+'%');
+    });
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ offscreen=!en[0].isIntersecting; sync(); }, {threshold:0.25}).observe(gh);
+  }
+  render(); sync();
+})();
+</script>
+<script>
+(function(){
+  var me=document.getElementById('me'), btn=document.getElementById('mePhoto');
+  if(!me||!btn){return;}
+  var reduce=!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  btn.addEventListener('click', function(){
+    var open=me.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  if(!reduce && window.matchMedia && matchMedia('(hover: hover)').matches){
+    btn.addEventListener('pointermove', function(e){
+      var r=btn.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
+      btn.style.setProperty('--ry', (x*16)+'deg');
+      btn.style.setProperty('--rx', (-y*16)+'deg');
+    });
+    btn.addEventListener('pointerleave', function(){
+      btn.style.setProperty('--ry','0deg'); btn.style.setProperty('--rx','0deg');
+    });
+  }
+})();
+</script>
+
+</html>
